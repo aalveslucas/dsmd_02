@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # Banco de dados PostgreSQL
+  postgres:
+    image: postgres:15
+    container_name: comprefacil-postgres
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: payments_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - comprefacil-network
+
+  # Sistema de mensageria RabbitMQ
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: comprefacil-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: admin
+      RABBITMQ_DEFAULT_PASS: admin123
+    ports:
+      - "5672:5672"    # porta AMQP (mensagens)
+      - "15672:15672"  # painel de administração web
+    networks:
+      - comprefacil-network
+
+volumes:
+  postgres_data:
+
+networks:
+  comprefacil-network:
+    driver: bridge
